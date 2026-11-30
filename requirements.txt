@@ -1,3 +1,5 @@
 pandas
 openpyxl
 pytest
+python-dotenv  
+# Ollama runs locally; 

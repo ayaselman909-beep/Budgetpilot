@@ -1,0 +1,6 @@
+# Secrets and local-only configuration
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
