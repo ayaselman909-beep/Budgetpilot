@@ -183,7 +183,7 @@ def categorize_transactions(
     rows = []
 
     for desc in out["description"]:
-        rule_res = classify_description(desc, categories=categories)
+        rule_res = classify_description(desc, categories=categories, categories_path=None)
         if rule_res["categorization_method"] == "rule" or not use_llm:
             rows.append(rule_res)
             continue
