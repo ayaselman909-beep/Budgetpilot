@@ -1,76 +1,110 @@
-# BudgetPilot — AI Personal Finance & Budget Planning Agent
+<div align="center">
 
-BudgetPilot is a modular, multi-stage Python financial agent orchestrated with **LangGraph**. It ingests raw expense files (CSV/Excel), validates and cleans transactions, categorizes expenses using hybrid rule-based/LLM logic, analyzes spending against category budgets with statistical anomaly detection, and generates an actionable saving plan.
+# 💸 BudgetPilot
+### AI-Powered Personal Finance & Budget Planning Agent
 
----
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Orchestrated-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data_Engine-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Tests](https://img.shields.io/badge/Pytest-51_Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](#-running-tests)
 
-## Workflow Architecture
-
-![BudgetPilot LangGraph Workflow](workflow_diagram.png)
-
-### Pipeline Stages
-1. **Data Ingestion & Validation (`src/ingestion.py`):** Reads `.csv` and `.xlsx` files, normalizes schemas (`date`, `description`, `amount`), filters invalid rows, and flags duplicate transactions.
-2. **Transaction Categorization (`src/categorization.py`):** Classifies each transaction into predefined categories (`categories.json`) using keyword matching with optional local LLM fallback (Ollama) and confidence scores.
-3. **Budget Analysis & Anomaly Detection (`src/analysis.py`):** Computes total and per-category spending, evaluates budget thresholds (`safe`, `warning`, `exceeded`), and detects spending outliers using IQR/Z-Score statistical methods.
-4. **Saving Plan & Recommendations (`src/saving_plan.py`):** Protects essential categories, isolates one-off anomalies from recurring expenses, calculates recommended budgets, and generates concrete saving recommendations.
-5. **Workflow Orchestration & UI (`src/workflow/`, `run_workflow.py`, `app.py`):** Connects all stages via a LangGraph `StateGraph` with conditional error routing, a CLI runner, and an interactive Streamlit dashboard.
+*Transform raw CSV & Excel expense sheets into categorized insights, anomaly alerts, and an actionable saving plan.*
 
 ---
 
-## Project Structure
+[✨ Features](#-key-features) • [🏗️ Architecture](#️-workflow-architecture) • [📁 Structure](#-project-structure) • [🚀 Quickstart](#-quickstart--installation) • [💻 Usage](#-usage) • [👥 Team](#-team-architecture)
 
-```text
-Budgetpilot/
-├── src/
-│   ├── ingestion.py          # Stage 1: Data loading, cleaning & validation
-│   ├── categorization.py     # Stage 2: Rule-based & LLM transaction classification
-│   ├── analysis.py           # Stage 3: Budget tracking & anomaly detection
-│   ├── saving_plan.py        # Stage 4: Saving calculations & recommendations
-│   ├── config.py             # Configuration & environment helpers
-│   └── workflow/             # Stage 5: LangGraph orchestration
-│       ├── state.py          # TypedDict workflow state
-│       ├── nodes.py          # Pipeline execution nodes
-│       ├── routing.py        # Conditional routing logic
-│       └── graph.py          # Compiled StateGraph definition
-├── tests/                    # Automated unit & integration test suite (51 tests)
-├── data/                     # Sample expense datasets
-├── app.py                    # Interactive Streamlit web dashboard
-├── run_workflow.py           # CLI workflow entry point
-├── categories.json           # Category keywords & rules configuration
-├── workflow_diagram.png      # Auto-generated LangGraph diagram
-└── requirements.txt          # Project dependencies
+</div>
+
+---
+
+## ✨ Key Features
+
+- 📥 **Smart Data Ingestion:** Automatically parses `.csv` and `.xlsx` files, normalizes column names, filters corrupted/negative records, and flags duplicate transactions.
+- 🏷️ **Hybrid Categorization:** Classifies expenses into smart categories (`Food`, `Transport`, `Bills`, `Shopping`, etc.) using fast keyword rules with optional local LLM fallback (**Ollama**) and confidence scoring.
+- 📊 **Budget Tracking & Anomaly Detection:** Compares actual spending against per-category limits (`SAFE`, `WARNING`, `EXCEEDED`) and detects unusual spending spikes using **IQR / Z-Score** statistical methods.
+- 💡 **Actionable Saving Plan:** Protects essential categories (e.g., Bills, Rent, Healthcare), separates one-off anomalies from recurring habits, and calculates realistic category budgets with concrete recommendations.
+- 🔀 **LangGraph State Orchestration:** Manages the entire 5-stage pipeline via a compiled `StateGraph` with **Conditional Routing** for automatic error handling.
+- 🖥️ **Interactive Web Dashboard:** Full **Streamlit** interface featuring live transaction tables, dynamic budget controls, visual charts, and one-click **JSON Report Export**.
+
+---
+
+## 🏗️ Workflow Architecture
+
+<div align="center">
+  <img src="workflow_diagram.png" alt="BudgetPilot LangGraph Workflow" width="420"/>
+</div>
+
+<br>
+
+```mermaid
+flowchart LR
+    A([📂 CSV / Excel Input]) --> B[1. Data Ingestion<br/>& Validation]
+    B -->|Valid Data| C[2. Transaction<br/>Categorization]
+    B -->|Invalid / Empty| E[⚠️ Error Handler]
+    C --> D[3. Budget Analysis &<br/>Anomaly Detection]
+    D --> F[4. Saving Plan &<br/>Recommendations]
+    F --> G([📊 Budget Report + Alerts])
+    E --> G
+
+    📁 Project Structure
+    Budgetpilot/
+├── 📂 src/
+│   ├── 📄 ingestion.py          # Stage 1: Data loading, cleaning & duplicate detection
+│   ├── 📄 categorization.py     # Stage 2: Rule-based & LLM transaction classification
+│   ├── 📄 analysis.py           # Stage 3: Budget comparison & statistical anomaly detection
+│   ├── 📄 saving_plan.py        # Stage 4: Saving targets & smart budget recommendations
+│   ├── 📄 config.py             # Environment & configuration helpers
+│   └── 📂 workflow/             # Stage 5: LangGraph orchestration layer
+│       ├── 📄 state.py          # TypedDict workflow state schema
+│       ├── 📄 nodes.py          # Pipeline execution & error handling nodes
+│       ├── 📄 routing.py        # Conditional graph routing logic
+│       └── 📄 graph.py          # Compiled StateGraph builder
+├── 📂 tests/                    # Automated test suite (51 passing tests)
+│   ├── 📄 test_ingestion.py
+│   ├── 📄 test_categorization.py
+│   ├── 📄 test_analysis.py
+│   ├── 📄 test_saving_plan.py
+│   └── 📄 test_workflow.py
+├── 📂 data/                     # Sample expense datasets
+├── 🎨 app.py                    # Interactive Streamlit web dashboard
+├── ⚙️ run_workflow.py           # Command-line workflow runner
+├── 📋 categories.json           # Category keywords & rules configuration
+├── 🖼️ workflow_diagram.png      # Auto-generated LangGraph visual diagram
+└── 📦 requirements.txt          # Project dependencies
 
 
-Quickstart & Installation
-Clone the repository and navigate to the project folder:
-
-Bash
-git clone <your-repo-url>
-cd Budgetpilot
-Create and activate a virtual environment:
-
+🚀 Quickstart & Installation
+1. Clone the Repository 
+git clone <your-repository-url>
+cd Budgetpilot 
+2. Create & Activate Virtual Environment
 PowerShell
+# Windows (PowerShell)
 python -m venv .venv
 .venv\Scripts\activate
-Install dependencies:
 
+3. Install Dependencies
 PowerShell
 pip install -r requirements.txt
 
-Usage
-Option A: Interactive Web Dashboard (Streamlit)
-Launch the full visual dashboard to upload expense files or enter transactions manually, adjust category budgets, view charts, and export reports:
+
+💻 Usage
+🎨 Option A: Interactive Web Dashboard (Recommended)
+Launch the Streamlit UI to upload expense files or enter transactions manually, customize category budgets, inspect charts, and export reports:
 
 PowerShell
 streamlit run app.py
-Option B: Command-Line Execution
-Run the end-to-end LangGraph workflow directly from the terminal:
+
+⌨️ Option B: Command-Line Execution
+Execute the end-to-end LangGraph workflow directly from your terminal:
 
 PowerShell
 python run_workflow.py
-Running Tests
-Run the full automated test suite covering ingestion, categorization, analysis, saving plans, and end-to-end workflow routing:
+
+🧪 Running Tests
+All 5 pipeline stages and conditional routing paths are verified with 51 automated tests:
 
 PowerShell
 python -m pytest -v
-
