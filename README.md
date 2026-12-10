@@ -36,11 +36,12 @@
   <img src="workflow_diagram.png" alt="BudgetPilot LangGraph Workflow" width="420"/>
 </div>
 
-<br>
+---
 
+## 📁 Project Structure
 
-    📁 Project Structure
-    Budgetpilot/
+```text
+Budgetpilot/
 ├── 📂 src/
 │   ├── 📄 ingestion.py          # Stage 1: Data loading, cleaning & duplicate detection
 │   ├── 📄 categorization.py     # Stage 2: Rule-based & LLM transaction classification
@@ -64,7 +65,9 @@
 ├── 📋 categories.json           # Category keywords & rules configuration
 ├── 🖼️ workflow_diagram.png      # Auto-generated LangGraph visual diagram
 └── 📦 requirements.txt          # Project dependencies
+```
 
+---
 
 ## 🚀 Quickstart & Installation
 
@@ -110,3 +113,21 @@ All 5 pipeline stages and conditional routing paths are verified with **51 autom
 ```powershell
 python -m pytest -v
 ```
+
+---
+
+## 👥 Team Architecture
+
+| Stage | Role | Responsibility | Module |
+| :---: | :--- | :--- | :--- |
+| **01** | **Data Engineer** | Data Ingestion, Schema Normalization & Validation | `src/ingestion.py` |
+| **02** | **AI Classifier** | Rule-Based & LLM Transaction Categorization | `src/categorization.py` |
+| **03** | **Data Analyst** | Budget Tracking & Statistical Anomaly Detection | `src/analysis.py` |
+| **04** | **Financial Advisor** | Saving Plan Calculation & Actionable Recommendations | `src/saving_plan.py` |
+| **05** | **System Architect** | LangGraph Orchestration, Conditional Routing & UI | `src/workflow/`, `app.py` |
+
+---
+
+<div align="center">
+  <sub>Built with Python, Pandas, LangGraph & Streamlit • BudgetPilot 2026</sub>
+</div>
