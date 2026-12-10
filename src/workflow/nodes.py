@@ -6,13 +6,20 @@ from src.saving_plan import recommend_pipeline_result
 def ingestion_node(state):
     """load and validate transactions """
     try:
-        result= process_transactions(state["file_path"])
-        return{
-            "pipeline_results": result,"error": None
+        result = process_transactions(state["file_path"])
+        if result["valid_transactions"].empty:
+            return {
+                "pipeline_results": result,
+                "error": "No valid transactions found in the provided file.",
+            }
+        return {
+            "pipeline_results": result,
+            "error": None,
         }
     except Exception as e:
-        return{
-            "pipeline_results": None,"error": str(e)
+        return {
+            "pipeline_results": None,
+            "error": str(e),
         }
 
 def categorization_node(state):

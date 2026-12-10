@@ -1,5 +1,8 @@
 pandas
+numpy
 openpyxl
 pytest
 python-dotenv  
+langgraph
+langchain-core
 # Ollama runs locally; 
