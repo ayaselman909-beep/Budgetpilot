@@ -38,15 +38,6 @@
 
 <br>
 
-```mermaid
-flowchart LR
-    A([📂 CSV / Excel Input]) --> B[1. Data Ingestion<br/>& Validation]
-    B -->|Valid Data| C[2. Transaction<br/>Categorization]
-    B -->|Invalid / Empty| E[⚠️ Error Handler]
-    C --> D[3. Budget Analysis &<br/>Anomaly Detection]
-    D --> F[4. Saving Plan &<br/>Recommendations]
-    F --> G([📊 Budget Report + Alerts])
-    E --> G
 
     📁 Project Structure
     Budgetpilot/
@@ -75,36 +66,47 @@ flowchart LR
 └── 📦 requirements.txt          # Project dependencies
 
 
-🚀 Quickstart & Installation
-1. Clone the Repository 
+## 🚀 Quickstart & Installation
+
+### 1. Clone the Repository
+```bash
 git clone <your-repository-url>
-cd Budgetpilot 
-2. Create & Activate Virtual Environment
-PowerShell
+cd Budgetpilot
+```
+
+### 2. Create & Activate Virtual Environment
+```powershell
 # Windows (PowerShell)
 python -m venv .venv
 .venv\Scripts\activate
+```
 
-3. Install Dependencies
-PowerShell
+### 3. Install Dependencies
+```powershell
 pip install -r requirements.txt
+```
 
+---
 
-💻 Usage
-🎨 Option A: Interactive Web Dashboard (Recommended)
+## 💻 Usage
+
+### 🎨 Option A: Interactive Web Dashboard (Recommended)
 Launch the Streamlit UI to upload expense files or enter transactions manually, customize category budgets, inspect charts, and export reports:
-
-PowerShell
+```powershell
 streamlit run app.py
+```
 
-⌨️ Option B: Command-Line Execution
+### ⌨️ Option B: Command-Line Execution
 Execute the end-to-end LangGraph workflow directly from your terminal:
-
-PowerShell
+```powershell
 python run_workflow.py
+```
 
-🧪 Running Tests
-All 5 pipeline stages and conditional routing paths are verified with 51 automated tests:
+---
 
-PowerShell
+## 🧪 Running Tests
+
+All 5 pipeline stages and conditional routing paths are verified with **51 automated tests**:
+```powershell
 python -m pytest -v
+```
